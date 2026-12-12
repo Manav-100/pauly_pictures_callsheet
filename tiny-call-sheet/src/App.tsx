@@ -455,15 +455,18 @@ export default function App() {
         <HomepageBgModal
           projectTitle={state.projectTitle}
           currentBackground={state.homepageBackground}
-          onSaveBackground={(bg) => {
-            setState((prev) => ({ ...prev, homepageBackground: bg }));
-            showToast(
-              bg ? 'Homepage background updated.' : 'Homepage background reset to white.'
-            );
+          onSaveSettings={(title, bg) => {
+            setState((prev) => ({
+              ...prev,
+              projectTitle: title,
+              homepageBackground: bg,
+            }));
+            showToast('Project & homepage settings updated.');
           }}
           onClose={() => setHomepageBgOpen(false)}
         />
       )}
+
 
       {/* Toast Notification */}
       {toast && (

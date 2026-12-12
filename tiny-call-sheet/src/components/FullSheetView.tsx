@@ -106,6 +106,23 @@ export function FullSheetView({
   // Inline day details editor
   const [editingDayDetails, setEditingDayDetails] = useState(false);
 
+  const [editingTitle, setEditingTitle] = useState(false);
+  const [titleDraft, setTitleDraft] = useState(projectTitle);
+
+  function startEditingTitle() {
+    setTitleDraft(projectTitle);
+    setEditingTitle(true);
+  }
+
+  function saveProjectTitle() {
+    const trimmed = titleDraft.trim();
+    if (trimmed && onUpdateProjectTitle) {
+      onUpdateProjectTitle(trimmed);
+    }
+    setEditingTitle(false);
+  }
+
+
   // Scene inline form state
   const [sceneFormOpen, setSceneFormOpen] = useState(false);
   const [editingSceneId, setEditingSceneId] = useState<string | undefined>(undefined);
@@ -414,18 +431,56 @@ export function FullSheetView({
       <div className="print-card rounded-2xl bg-white border border-slate-200 shadow-xs overflow-hidden">
         <div className="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1 max-w-lg">
-            {isManager && editingDayDetails && onUpdateProjectTitle ? (
-              <input
-                type="text"
-                value={projectTitle}
-                onChange={(e) => onUpdateProjectTitle(e.target.value)}
-                className="text-xs font-semibold uppercase tracking-wider bg-slate-800 text-amber-300 rounded px-2 py-0.5 border border-slate-700 w-full"
-              />
+            {isManager && editingTitle && onUpdateProjectTitle ? (
+              <div className="no-print flex items-center gap-1.5">
+                <input
+                  type="text"
+                  autoFocus
+                  value={titleDraft}
+                  onChange={(e) => setTitleDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') saveProjectTitle();
+                    if (e.key === 'Escape') setEditingTitle(false);
+                  }}
+                  placeholder="Production / Project Name"
+                  className="text-xs sm:text-sm font-semibold bg-slate-800 text-amber-300 rounded-md px-2.5 py-1 border border-amber-400/60 focus:outline-none w-full min-w-[220px]"
+                />
+                <button
+                  type="button"
+                  onClick={saveProjectTitle}
+                  className="p-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
+                  title="Save project name"
+                >
+                  <Check className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEditingTitle(false)}
+                  className="p-1.5 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 cursor-pointer"
+                  title="Cancel"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
             ) : (
-              <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
-                {projectTitle}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber-400">
+                  {projectTitle}
+                </p>
+                {isManager && onUpdateProjectTitle && (
+                  <button
+                    type="button"
+                    onClick={startEditingTitle}
+                    className="no-print inline-flex items-center gap-1 text-[11px] font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2 py-0.5 rounded-md transition cursor-pointer"
+                    title="Rename project"
+                  >
+                    <Pencil className="w-3 h-3" />
+                    <span>Rename</span>
+                  </button>
+                )}
+              </div>
             )}
+
             <h1 className="text-xl sm:text-2xl font-bold">
               Day {dayNumber} · {formatDateHuman(day.date)}
             </h1>
