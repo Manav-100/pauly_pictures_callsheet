@@ -18,7 +18,7 @@ import { PasteScenesModal } from './components/PasteScenesModal';
 import { AddSheetModal } from './components/AddSheetModal';
 import { HomepageBgModal } from './components/HomepageBgModal';
 
-const STORAGE_KEY = 'tiny_call_sheet_state_v2';
+const STORAGE_KEY = 'tiny_call_sheet_state_v3';
 
 function makeId(prefix: string): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
