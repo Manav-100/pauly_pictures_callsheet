@@ -82,6 +82,10 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
+    document.title = state.projectTitle || 'Call Sheet';
+  }, [state.projectTitle]);
+
+  useEffect(() => {
     if (isSharedSnapshot) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
